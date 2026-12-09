@@ -467,7 +467,18 @@ async function uiTest() {
     check(/^[A-Z0-9]{5}$/.test(code), `the menu shows the party code (${code})`);
     check(a.text("#menu-invite-url").endsWith(`/p/${code}`), "the menu shows the invite link");
     check(a.text("#menu-chip-text") === "Online · Waiting for a friend", "the chip says who's missing");
-    for (const id of [GOLF, FOUR, REVERSI, BOXES_ID, MANCALA, SEA, ULTIMATE, YACHT, LAST_CARD]) {
+    for (const id of [
+      GOLF,
+      FOUR,
+      REVERSI,
+      BOXES_ID,
+      MANCALA,
+      SEA,
+      ULTIMATE,
+      YACHT,
+      LAST_CARD,
+      "shuffleboard",
+    ]) {
       check(
         tileOff(a, id) && a.text(`${tile(id)} small`) === "Waiting for a friend",
         `${id} waits for a friend`,
