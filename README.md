@@ -68,12 +68,16 @@ pnpm preview        # production build served by `wrangler dev` on :8787, app an
 
 - **Online**: coral is the party's maker, teal the friend, and whoever picked the game plays first. Each phone sees only its own hand. You get a "your turn" alert when it is yours. A rematch waits until both players tap it, and the score lasts as long as the party.
 
+**Shuffleboard** (`/shuffleboard`): solo against the computer (Easy, Medium or Hard), two players on one phone, or online with a friend. Players take turns sliding pucks up a long court, four pucks each a round. Touch the court where you want to throw from, pull back and let go: the puck slides the other way, harder the further you pulled, and a dotted line shows the direction and the power. Pucks knock each other about. A puck that slides past an edge falls off, and one that stops short of the dashed foul line is taken away. The far end has three zones worth 3, 2 and 1 points. After the eighth puck, only the player with the furthest puck scores: each of their pucks beyond the other player's furthest puck earns its zone's points, and those pucks get a white ring. The player who scored throws first next round, and after a round with no score the other player does. The first to 15 wins. You go first in the first game, then the first throw alternates. The game saves after every throw and keeps a running score in the top bar.
+
+- **Online**: coral is the party's maker, blue the friend, and whoever picked the game throws first. The server slides every puck with the same physics as the phones. On your friend's turn you see their pull, dimmed, and you get a "your turn" alert when it is yours. A rematch waits until both players tap it, and the score lasts as long as the party.
+
 ## Test
 
 ```sh
 pnpm lint           # eslint + prettier
 pnpm typecheck      # app, tests and worker
-pnpm test           # unit tests: golf physics, rules, parties, protocol, golf's host, course bake; the rules, computer and host of Connect Four, Reversi, Dots and Boxes, Mancala, Sea Battle, Ultimate Tic-Tac-Toe and Last Card, the rules and host of Yacht, plus Yacht's dice and their toss
+pnpm test           # unit tests: golf physics, rules, parties, protocol, golf's host, course bake; the rules, computer and host of Connect Four, Reversi, Dots and Boxes, Mancala, Sea Battle, Ultimate Tic-Tac-Toe, Last Card and Shuffleboard (and its physics), the rules and host of Yacht, plus Yacht's dice and their toss
 pnpm test:e2e       # a full 18-hole pass-and-play game in headless Chrome at 390x844, plus offline load
 pnpm test:solo      # a full 18-hole solo round in headless Chrome, then the best round on the home screen
 pnpm test:online    # raw clients, then two phones against `wrangler dev`: party by link and code, golf, Connect Four, Reversi, Dots and Boxes, Mancala, Sea Battle, Ultimate Tic-Tac-Toe, Yacht and Last Card to a win and a rematch, menu, reconnect, leave

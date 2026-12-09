@@ -1,0 +1,74 @@
+<!-- Shuffleboard screens, added to the page the first time the game opens. -->
+
+<!-- Names -->
+<section class="screen" id="sb-home" data-screen>
+  <div class="bar">
+    <button class="back" data-menu aria-label="All games">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <span class="bar-title">Shuffleboard</span>
+  </div>
+  <form class="pad stack" id="sb-form">
+    <p class="lead" id="sb-lead"></p>
+    <div class="sb-pl on" style="--c: var(--p1); --cd: var(--p1-dark)">
+      <i class="sb-mini"></i>
+      <div><b class="sb-name" id="sb-name-0"></b><small class="sb-sub" id="sb-sub-0"></small></div>
+    </div>
+    <div class="sb-pl on" style="--c: var(--p2); --cd: var(--p2-dark)">
+      <i class="sb-mini"></i>
+      <div><b class="sb-name" id="sb-name-1"></b><small class="sb-sub" id="sb-sub-1"></small></div>
+    </div>
+    <div class="grow"></div>
+    <button class="btn primary" type="submit" id="sb-start">Start</button>
+    <button class="btn outline" type="button" id="sb-resume" hidden>Resume your game</button>
+  </form>
+</section>
+
+<!-- Court -->
+<section class="screen" id="sb-game" data-screen>
+  <div class="bar">
+    <button class="back" id="sb-leave" aria-label="Back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <span class="bar-title">Shuffleboard</span>
+    <span class="sb-tally" id="sb-tally" aria-label="Games won"></span>
+  </div>
+  <div class="sb-players">
+    <div class="sb-pl" id="sb-pl-0" style="--c: var(--p1); --cd: var(--p1-dark)">
+      <i class="sb-mini"></i>
+      <div><b class="sb-name"></b><small class="sb-sub"></small></div>
+      <span class="sb-score"
+        ><b aria-label="Points"></b><span class="sb-left" aria-label="Pucks left"></span
+      ></span>
+    </div>
+    <div class="sb-pl right" id="sb-pl-1" style="--c: var(--p2); --cd: var(--p2-dark)">
+      <i class="sb-mini"></i>
+      <div><b class="sb-name"></b><small class="sb-sub"></small></div>
+      <span class="sb-score"
+        ><b aria-label="Points"></b><span class="sb-left" aria-label="Pucks left"></span
+      ></span>
+    </div>
+  </div>
+  <div class="sb-play" id="sb-play">
+    <div class="sb-banner" id="sb-banner" role="status" hidden></div>
+    <div class="sb-toast" id="sb-toast" role="status"></div>
+    <canvas class="sb-court" id="sb-court" aria-label="Court"></canvas>
+  </div>
+  <div class="sb-dock">
+    <p class="sb-hint" id="sb-hint">Touch where to throw from, pull back, let go</p>
+    <div class="sb-wait" id="sb-wait" hidden>
+      <p role="status">
+        <span id="sb-wait-text">Computer is thinking</span
+        ><span class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </p>
+    </div>
+    <div class="sb-result" id="sb-result" hidden>
+      <h2 id="sb-result-title" role="status"></h2>
+      <p class="sb-note" id="sb-note" hidden></p>
+      <div class="sb-result-row">
+        <button class="btn outline" data-menu>All games</button>
+        <button class="btn primary" id="sb-again">Play again</button>
+      </div>
+    </div>
+  </div>
+</section>

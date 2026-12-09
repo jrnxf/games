@@ -8,6 +8,7 @@ import mancala from "../games/mancala/info.ts";
 import miniGolf from "../games/mini-golf/info.ts";
 import reversi from "../games/reversi/info.ts";
 import seaBattle from "../games/sea-battle/info.ts";
+import shuffleboard from "../games/shuffleboard/info.ts";
 import ultimateTicTacToe from "../games/ultimate-tic-tac-toe/info.ts";
 import yacht from "../games/yacht/info.ts";
 import type { GameSession, Mode } from "./session.ts";
@@ -58,6 +59,7 @@ export const GAMES: readonly GameInfo[] = [
   ultimateTicTacToe,
   yacht,
   lastCard,
+  shuffleboard,
 ];
 
 /** Why `info` can't run in `mode`, in a few words, or null when it can. */
