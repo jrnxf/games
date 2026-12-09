@@ -1,0 +1,324 @@
+/* Shuffleboard screens. */
+
+body[data-game="shuffleboard"] {
+  --p1: #ff6b57;
+  --p1-dark: #b84a3c;
+  --p2: #45b6ff;
+  --p2-dark: #2c7fb6;
+  --accent: #f6b84f;
+}
+
+#sb-game {
+  padding-left: calc(16px + var(--safe-left));
+  padding-right: calc(16px + var(--safe-right));
+}
+
+#sb-game .bar {
+  padding: 0;
+  margin-left: -8px;
+}
+
+.sb-tally {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- players ---------- */
+
+.sb-players {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+
+.sb-pl {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: rgba(242, 243, 250, 0.05);
+  opacity: 0.5;
+  transition:
+    opacity 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.sb-pl.on {
+  opacity: 1;
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+.sb-pl.right {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.sb-mini {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 3px var(--cd);
+}
+
+.sb-pl > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.sb-name {
+  display: block;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sb-sub:empty {
+  display: none;
+}
+
+.sb-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.sb-score b {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-left {
+  display: flex;
+  gap: 3px;
+}
+
+.sb-left i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.sb-left i.used {
+  background: rgba(242, 243, 250, 0.18);
+}
+
+/* ---------- court ---------- */
+
+.sb-play {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.sb-court {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- dock ---------- */
+
+.sb-dock {
+  min-height: 76px;
+}
+
+.sb-hint {
+  height: 58px;
+  margin: 10px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sb-wait {
+  --c: var(--p2);
+  padding: 10px 0 8px;
+}
+
+.sb-wait p {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 18px;
+  border: 2px solid rgba(242, 243, 250, 0.14);
+  background: rgba(242, 243, 250, 0.05);
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.sb-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.sb-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+  animation: sb-dot 1s ease-in-out infinite;
+}
+
+.sb-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.sb-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes sb-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.sb-result {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0 18px;
+  animation: screen-in 0.3s ease-out;
+}
+
+.sb-result h2 {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.sb-note {
+  margin-top: -4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sb-result-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ---------- alerts ---------- */
+
+.sb-toast {
+  --c: var(--accent);
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 4px;
+  max-width: 100%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--c);
+  background: var(--panel);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--c);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -12px);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1),
+    opacity 0.2s,
+    visibility 0.35s;
+}
+
+.sb-toast.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.sb-banner {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 4px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--amber);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
+.sb-banner.ok {
+  border-color: var(--accent);
+}
+
+/* Keep the your-turn alert clear of a connection banner. */
+.sb-banner:not([hidden]) + .sb-toast {
+  top: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-dots i {
+    animation: none;
+  }
+}
+
+/* ---------- home ---------- */
+
+#sb-home .sb-pl {
+  flex: none;
+}
