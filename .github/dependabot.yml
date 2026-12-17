@@ -1,0 +1,21 @@
+version: 2
+
+# One weekly pull request for every version update. pnpm uses the npm
+# ecosystem. A major bump that breaks the build is fixed on that same pull
+# request. Security updates are not part of the group: they still open their
+# own pull requests as soon as an alert appears. Workers Builds runs lint,
+# type-check, tests and the build on each Dependabot branch.
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: weekly
+
+# The entry waits a week before a version update, so a bad release is caught
+# and pulled before it reaches us. Cooldown does not delay security updates.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
+    cooldown:
+      default-days: 7
