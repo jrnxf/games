@@ -24,20 +24,20 @@
     "test:look": "node tests/e2e/look.ts"
   },
   "dependencies": {
-    "@fontsource-variable/outfit": "5.3.0"
+    "@fontsource-variable/outfit": "5.3.1"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261011.1",
+    "@cloudflare/workers-types": "5.20261209.1",
     "@eslint/js": "10.0.1",
-    "@types/node": "24.19.2",
-    "eslint": "10.12.0",
-    "globals": "17.13.0",
-    "prettier": "3.9.10",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.71.1",
-    "vite": "8.3.4",
-    "vitest": "5.0.3",
-    "wrangler": "4.149.0"
+    "@types/node": "26.6.12",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2",
+    "typescript-eslint": "8.75.0",
+    "vite": "8.4.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
