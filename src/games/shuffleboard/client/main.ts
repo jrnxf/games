@@ -99,6 +99,8 @@ let ghost = false;
 let drag: { id: number; x: number; y: number; sx: number } | null = null;
 let lastAimSent = 0;
 let frame = 0;
+/** The round count whose scored pucks have been cleared from the court. */
+let clearedRounds = -1;
 
 /** Online: the party's channel for this game, and this phone's seat (coral is 0, blue 1). */
 let channel: Channel<ShuffleServerMessage, ShuffleClientMessage> | null = null;
@@ -264,7 +266,7 @@ function drawAim(shot: Shot, seat: Seat, dim: boolean) {
 
 /** The pucks to show when nothing slides: this round's, or the last round's until the next round starts. */
 function restingPucks(): { pucks: Puck[]; counted: Set<number> } {
-  if (board.thrown === 0 && board.last)
+  if (board.thrown === 0 && board.last && clearedRounds !== board.rounds)
     return { pucks: board.last.pucks, counted: new Set(board.last.counted) };
   return { pucks: board.pucks, counted: new Set() };
 }
@@ -415,6 +417,14 @@ function roundOver() {
   const last = board.last!;
   if ("vibrate" in navigator) navigator.vibrate(last.scorer !== null ? [20, 40, 20] : 12);
   if (isOver(board)) return;
+  // Let the scored pucks show a moment, then sweep them so the new round starts on a clear court.
+  const round = board.rounds;
+  const id = gameId;
+  setTimeout(() => {
+    if (id !== gameId || board.rounds !== round || slide) return;
+    clearedRounds = round;
+    paint();
+  }, 1600);
   if (last.scorer === null) return toast("No score this round", board.turn);
   const who = channel && last.scorer === me ? "You score" : `${names[last.scorer]} scores`;
   toast(`${who} ${last.points}`, last.scorer);
